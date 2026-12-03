@@ -14,7 +14,8 @@ export const profile = {
   firstName: "Rohit",
   role: "Creative Frontend Developer",
   company: "Brainwing Innovations",
-  location: "India",
+  location: "Mumbai, India",
+  city: "Mumbai",
   timezone: "Asia/Kolkata",
   email: "rohityadavit45@gmail.com",
   available: true,
@@ -40,9 +41,33 @@ export const navLinks = [
 
 export const stats = [
   { value: 2, suffix: "+", label: "Years hands-on with the MERN stack" },
-  { value: 4, suffix: "+", label: "Months building in production" },
   { value: 5, suffix: "", label: "Live projects shipped" },
   { value: 2, suffix: "", label: "Real-estate client launches" },
+  { value: 2, suffix: "", label: "Degrees: MCA & B.Sc. IT" },
+];
+
+// From the résumé; shown in About and mirrored in the structured data (index.html)
+export const education = [
+  {
+    degree: "Master of Computer Applications (MCA)",
+    school: "Thakur Institute of Management Studies, Career Development & Research (TIMSCDR)",
+    city: "Mumbai",
+    period: "2024 — 2026",
+    note: "CGPA 7.85/10",
+  },
+  {
+    degree: "B.Sc. in Information Technology",
+    school: "St. John College of Humanities and Science",
+    city: "Mumbai region",
+    period: "2021 — 2024",
+    note: "CGPA 8.14/10",
+  },
+];
+
+export const achievements = [
+  "Winner, Synapse Competition (TIMSCDR)",
+  "Event Coordinator, Vista Technical Event",
+  "DLLE Manager, Department of Lifelong Learning and Extension",
 ];
 
 export const stack = [
@@ -100,10 +125,10 @@ export const experiences = [
     summary:
       "Building cinematic launch websites for real-estate developers: interactive, motion-first experiences that let buyers explore a project before it is built.",
     points: [
-      "Built the SIXTY3 W.E. Residences site with an interactive tower: pick any floor to open its plan or the view from that height.",
-      "Worked on a 360° virtual tour and a commute map with live routing for the same project.",
-      "Built Codename Endgame for JP Infra: a fly-through-the-clouds intro and scroll-driven storytelling with GSAP ScrollTrigger.",
-      "Turn designs into responsive, high-performance React interfaces and tune animations to run smoothly on mobile.",
+      "Contributed to SIXTY3 W.E. Residences, an interactive real-estate launch site with a floor-picker tower, a 360° virtual tour and a live commute map.",
+      "Worked on Codename Endgame for JP Infra: a cinematic fly-through-the-clouds intro and scroll-driven storytelling with GSAP ScrollTrigger.",
+      "Build interactive, responsive frontends with React, Next.js, JavaScript, GSAP and Three.js, tuned to run smoothly on mobile.",
+      "Use Google Analytics to track traffic and understand how visitors engage with launch sites.",
     ],
     stack: ["React", "GSAP", "ScrollTrigger", "MapLibre", "360° tours"],
   },
@@ -161,12 +186,12 @@ export const projects = [
     client: "Personal project · SaaS",
     year: "2026",
     blurb:
-      "A platform for adding AI voice assistants to any website. Owners sign in with Google, set up their assistant's business details, voice and theme, then paste one script tag. Visitors talk to it out loud, get answers from Gemini and move around the site by voice.",
+      "A platform for adding AI voice assistants to any website (live as AskMe AI). Owners sign in with Google, set up their assistant's business details, voice and theme, then paste one script tag. Visitors talk to it out loud, get answers from Gemini and move around the site by voice.",
     highlights: ["Real-time voice conversations", "Voice navigation (“go to pricing”)", "One-line embed · 8 themes · Razorpay billing"],
     tags: ["React", "Firebase", "Gemini API", "Web Speech API", "Razorpay"],
     image: shifra,
     live: "https://ai-agent-rohit.vercel.app/",
-    code: "",
+    code: "https://github.com/Rohit777-7/AI-Agent",
     accent: "#c8a46e",
   },
   {
@@ -181,7 +206,7 @@ export const projects = [
     tags: ["React", "Socket.IO", "MapLibre", "GSAP"],
     image: rideflow,
     live: "https://smart-ride-rohit.vercel.app/",
-    code: "",
+    code: "https://github.com/Rohit777-7/Smart-Ride",
     accent: "#3b82f6",
   },
   {
@@ -196,7 +221,7 @@ export const projects = [
     tags: ["Next.js", "React", "MongoDB"],
     image: bookstore,
     live: "https://bookstore-application-2026.vercel.app/",
-    code: "",
+    code: "https://github.com/Rohit777-7/Bookstore-Application-2026",
     accent: "#d4a85a",
   },
 ];

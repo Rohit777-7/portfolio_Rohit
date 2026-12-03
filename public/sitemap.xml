@@ -3,11 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://portfolio-rohit-yadav.vercel.app/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-03</lastmod>
     <image:image>
       <image:loc>https://portfolio-rohit-yadav.vercel.app/og-image.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://portfolio-rohit-yadav.vercel.app/Rohitkumar-Yadav-Resume.pdf</loc>
+    <lastmod>2026-11-23</lastmod>
   </url>
 </urlset>

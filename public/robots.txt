@@ -1,6 +1,26 @@
 # Rohitkumar Yadav — Portfolio
-# All crawlers are welcome to index the whole site.
+# https://portfolio-rohit-yadav.vercel.app/
+# Search engines, AI search and answer engines, AI assistants and AI training
+# crawlers are all welcome to read and cite this site.
+
 User-agent: *
+Allow: /
+
+# AI search / answer engines and assistant fetches made for a user
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# AI model training and grounding (allowed on purpose: being known to AI assistants helps a job-seeker)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://portfolio-rohit-yadav.vercel.app/sitemap.xml

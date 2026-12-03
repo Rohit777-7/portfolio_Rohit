@@ -14,6 +14,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import GuidedTour from "./components/GuidedTour";
 import { destroyLenis, initLenis, scrollToId, startScroll, stopScroll } from "./lib/scroll";
+import { loadAssistant } from "./lib/assistant";
 
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,6 +31,8 @@ const seenIntro = () => {
 const App = () => {
   const [loading, setLoading] = useState(() => !prefersReduced() && !seenIntro());
   const [ready, setReady] = useState(() => !loading);
+  // Whether the intro covers the page on this visit (decided once, on first render)
+  const introAtStart = useRef(loading);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef();
@@ -44,6 +47,8 @@ const App = () => {
     else startScroll();
     // Lets CSS hide floating extras (the AI assistant button) while the intro plays
     document.documentElement.classList.toggle("intro-active", loading);
+    // The assistant script itself is fetched only once the intro is over
+    if (!loading) loadAssistant();
   }, [loading]);
 
   const onIntroDone = useCallback(() => {
@@ -109,7 +114,7 @@ const App = () => {
       <GuidedTour />
 
       <main>
-        <Hero ready={ready} />
+        <Hero ready={ready} introPlaying={introAtStart.current} />
         <Marquee />
         <About />
         <Experience />

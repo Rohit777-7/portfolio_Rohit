@@ -134,7 +134,7 @@ function sampleMonogram(W, H) {
     }
     return pts;
   };
-  let gap = W < 640 ? 5 : 6.6;
+  let gap = W < 640 ? 6.4 : 6.6;
   let pts = pick(gap);
   while (pts.length / 2 > 3000) {
     gap += 0.5;
@@ -165,9 +165,12 @@ const Preloader = ({ onDone }) => {
   const [leaving, setLeaving] = useState(false);
   onDoneRef.current = onDone;
 
-  // Use the intro time to fetch the hero's WebGL chunk, so the wave is ready on reveal
+  // On desktop, use the intro time to fetch the hero's WebGL chunk so the wave is ready on reveal.
+  // Phones skip this: parsing three.js during load blocks their main thread (they load it later, on demand).
   useEffect(() => {
-    import("./canvas/HeroWave").catch(() => {});
+    if (window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) {
+      import("./canvas/HeroWave").catch(() => {});
+    }
   }, []);
 
   useEffect(() => {
@@ -200,7 +203,7 @@ const Preloader = ({ onDone }) => {
     size();
 
     // Dust shows immediately so the very first frames already look intentional
-    const dustCount = W < 640 ? 110 : 240;
+    const dustCount = W < 640 ? 70 : 240;
 
     const build = (layout) => {
       const pts = layout ? layout.pts : [];

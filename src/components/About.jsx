@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView } from "framer-motion";
-import { capabilities, profile, stats } from "../constants";
+import { capabilities, profile, stats, education, achievements } from "../constants";
 import { Reveal, SectionHeading } from "./ui/Reveal";
 
 const Counter = ({ value, suffix }) => {
@@ -47,14 +47,14 @@ const SpotlightCard = ({ children, className = "" }) => {
 
 const About = () => (
   <section id="about" className="container-site py-20 sm:py-28">
-    <SectionHeading index="01" eyebrow="About" title="Design-minded," accent="code-driven." />
+    <SectionHeading index="01" eyebrow="About Rohitkumar Yadav" title="Design-minded," accent="code-driven." />
 
     <div className="mt-16 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
       <Reveal>
         <p className="text-[clamp(1.35rem,2.4vw,2rem)] leading-snug tracking-tight text-fg">
-          I'm a frontend developer who cares about the <span className="serif-accent text-accent">feel</span> of
-          a product as much as how it works: the easing on a transition, the moment a page loads, the way a
-          scroll tells a story.
+          I'm Rohitkumar (Rohit) Yadav, a frontend developer in {profile.city} who cares about the{" "}
+          <span className="serif-accent text-accent">feel</span> of a product as much as how it works: the easing
+          on a transition, the moment a page loads, the way a scroll tells a story.
         </p>
       </Reveal>
       <Reveal delay={0.1} className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
@@ -82,6 +82,37 @@ const About = () => (
           <span className="max-w-[20ch] text-sm text-muted">{s.label}</span>
         </Reveal>
       ))}
+    </div>
+
+    {/* Education & recognition (from the résumé) */}
+    <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      {education.map((e, i) => (
+        <Reveal key={e.degree} delay={i * 0.08}>
+          <SpotlightCard className="flex h-full flex-col">
+            <span className="flex items-center justify-between font-mono text-[0.6875rem] uppercase tracking-wider">
+              <span className="text-accent">Education</span>
+              <span className="text-muted">{e.period}</span>
+            </span>
+            <h3 className="mt-6 text-xl font-medium tracking-tight">{e.degree}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{e.school}</p>
+            <p className="mt-auto pt-5 font-mono text-[0.6875rem] uppercase tracking-wider text-muted">{e.note}</p>
+          </SpotlightCard>
+        </Reveal>
+      ))}
+      <Reveal delay={0.16}>
+        <SpotlightCard className="flex h-full flex-col">
+          <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-accent">Recognition</span>
+          <h3 className="mt-6 text-xl font-medium tracking-tight">Achievements</h3>
+          <ul className="mt-3 space-y-2.5">
+            {achievements.map((a, i) => (
+              <li key={a} className="flex gap-3 text-sm leading-relaxed text-muted">
+                <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${i === 0 ? "bg-accent" : "bg-white/25"}`} />
+                <span className={i === 0 ? "text-fg" : ""}>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </SpotlightCard>
+      </Reveal>
     </div>
 
     {/* Bento: what I do. A 3-column grid where cards 1 and 4 span two columns, so both rows fill exactly */}

@@ -1,0 +1,40 @@
+# Rohitkumar Yadav
+
+> Rohitkumar Yadav (also written Rohit Yadav or Rohit Kumar Yadav) is a creative frontend developer at Brainwing Innovations in Mumbai, India, with 2+ years of hands-on MERN stack experience. He builds fast, motion-rich websites and web apps with React, Next.js, GSAP and Three.js. This is his official portfolio.
+
+Key facts (updated 2026-12-03):
+
+- Name: Rohitkumar Yadav (also Rohit Yadav, Rohit Kumar Yadav)
+- Current role: Creative Frontend Developer at Brainwing Innovations, since July 2026
+- Location: Mumbai, Maharashtra, India
+- Experience: 2+ years hands-on with the MERN stack (MongoDB, Express, React, Node.js)
+- Focus: interactive launch websites for real-estate developers (floor-picker towers, 360° tours, live commute maps), real-time web apps and AI voice interfaces
+- Skills: React, Next.js, JavaScript, TypeScript, GSAP, ScrollTrigger, Framer Motion, Three.js, Tailwind CSS, Node.js, Express, MongoDB, Socket.IO, Firebase, Gemini API, MapLibre, Figma, Git, Vercel
+- Education: Master of Computer Applications (MCA), Thakur Institute of Management Studies, Career Development & Research (TIMSCDR), 2024–2026; B.Sc. in Information Technology, St. John College of Humanities and Science, 2021–2024
+- Achievement: Winner, Synapse Competition, TIMSCDR
+- Availability: open to frontend and creative-developer roles and freelance projects
+- Email: rohityadavit45@gmail.com
+
+## Profile
+
+- [Portfolio](https://portfolio-rohit-yadav.vercel.app/): About, experience, education, selected work and contact form
+- [Résumé (PDF)](https://portfolio-rohit-yadav.vercel.app/Rohitkumar-Yadav-Resume.pdf): Experience, education, skills and projects
+- [GitHub](https://github.com/Rohit777-7): Source code and personal projects
+- [LinkedIn](https://www.linkedin.com/in/rohitkumar-yadav7): Professional profile
+
+## Client work at Brainwing Innovations
+
+- [SIXTY3 W.E. Residences](https://sixty3-brainwing.vercel.app/): Interactive launch site for a luxury residential tower in Goregaon (E), Mumbai. Pick a floor on the tower to open its plan or the view from that height, take a 360° virtual tour and check commute times on a live map. React, GSAP, MapLibre (2026)
+- [Codename Endgame, JP Infra](https://jp-infra-brainwing.vercel.app/): Cinematic launch experience for JP Infra's North Garden City with a fly-through-the-clouds intro, scroll-driven storytelling with GSAP ScrollTrigger and a 360° world (2026)
+
+## Personal projects
+
+- [Shifra AI](https://ai-agent-rohit.vercel.app/): SaaS for adding AI voice assistants to any website (its live site is currently branded "AskMe AI"). Google sign-in, assistant builder, Gemini-powered spoken answers, voice navigation, one-line script embed, 8 themes and Razorpay billing. React, Firebase, Gemini API, Web Speech API (2026)
+- [RideFlow](https://smart-ride-rohit.vercel.app/): Real-time ride-booking platform with separate rider and driver apps, live map tracking, PIN-verified pickups, upfront fares, wallet, in-trip chat and SOS, synced over WebSockets. React, Socket.IO, MapLibre (2026)
+- [Book Store](https://bookstore-application-2026.vercel.app/): Online bookstore with trending picks, deal-of-the-day countdown, Ctrl+K search, wishlist, cart and orders. Next.js, React, MongoDB (2026)
+
+## Source code
+
+- [Shifra AI repository](https://github.com/Rohit777-7/AI-Agent): Source for the voice-assistant platform
+- [RideFlow repository](https://github.com/Rohit777-7/Smart-Ride): Source for the ride-booking platform
+- [Book Store repository](https://github.com/Rohit777-7/Bookstore-Application-2026): Source for the bookstore

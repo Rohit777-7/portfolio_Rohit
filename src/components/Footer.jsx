@@ -19,9 +19,16 @@ const Footer = () => {
           <ul className="text-sm">
             {navLinks.map((l) => (
               <li key={l.id}>
-                <button onClick={() => scrollToId(l.id)} className="inline-flex min-h-[2rem] items-center text-muted transition-colors hover:text-fg">
+                <a
+                  href={`#${l.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId(l.id);
+                  }}
+                  className="inline-flex min-h-[2rem] items-center text-muted transition-colors hover:text-fg"
+                >
                   {l.title}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -31,7 +38,7 @@ const Footer = () => {
           <ul className="text-sm">
             {socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="inline-flex min-h-[2rem] items-center text-muted transition-colors hover:text-fg">
+                <a href={s.href} target="_blank" rel="me noreferrer" className="inline-flex min-h-[2rem] items-center text-muted transition-colors hover:text-fg">
                   {s.label} ↗
                 </a>
               </li>

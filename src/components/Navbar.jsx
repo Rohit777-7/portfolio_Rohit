@@ -35,6 +35,14 @@ const Navbar = ({ onOpenPalette }) => {
     setOpen(false);
     scrollToId(id);
   };
+  // Real <a href="#section"> links (crawlable, shareable) with smooth scrolling
+  const link = (id) => ({
+    href: `#${id}`,
+    onClick: (e) => {
+      e.preventDefault();
+      go(id);
+    },
+  });
 
   return (
     <>
@@ -65,9 +73,9 @@ const Navbar = ({ onOpenPalette }) => {
             }`}
           >
             {navLinks.map((l) => (
-              <button
+              <a
                 key={l.id}
-                onClick={() => go(l.id)}
+                {...link(l.id)}
                 className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
                   active === l.id ? "text-ink" : "text-muted hover:text-fg"
                 }`}
@@ -80,7 +88,7 @@ const Navbar = ({ onOpenPalette }) => {
                   />
                 )}
                 <span className="relative">{l.title}</span>
-              </button>
+              </a>
             ))}
           </div>
 
@@ -130,13 +138,13 @@ const Navbar = ({ onOpenPalette }) => {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.05 * i, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <button
-                    onClick={() => go(l.id)}
+                  <a
+                    {...link(l.id)}
                     className="flex w-full items-baseline justify-between border-b border-line py-4 text-left text-4xl font-medium tracking-tightest short:py-3 short:text-2xl"
                   >
                     {l.title}
                     <span className="font-mono text-xs text-muted">0{i + 1}</span>
-                  </button>
+                  </a>
                 </motion.li>
               ))}
             </ul>

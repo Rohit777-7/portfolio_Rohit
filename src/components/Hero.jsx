@@ -10,19 +10,40 @@ const HeroWave = lazy(() => import("./canvas/HeroWave"));
 
 const ease = [0.22, 1, 0.36, 1];
 
-const Hero = ({ ready }) => {
+const Hero = ({ ready, introPlaying = false }) => {
   const reduced = useReducedMotion();
   const desktop = useMediaQuery("(min-width: 768px)");
   const time = useClock(profile.timezone);
   const [showWave, setShowWave] = useState(false);
 
-  // Mount WebGL just after the intro so first paint stays fast
+  // Mount the WebGL wave after the intro. Desktop: right away. Phones: on the first touch/scroll,
+  // or once the browser is idle, so the heavy three.js code never competes with page load.
   useEffect(() => {
-    if (ready && !reduced) {
+    if (!ready || reduced) return;
+    if (navigator.connection?.saveData) return; // respect data-saver
+    if (desktop) {
       const id = setTimeout(() => setShowWave(true), 200);
       return () => clearTimeout(id);
     }
-  }, [ready, reduced]);
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      setShowWave(true);
+      cleanup();
+    };
+    const events = ["pointerdown", "touchstart", "scroll", "keydown"];
+    events.forEach((e) => window.addEventListener(e, show, { once: true, passive: true }));
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(show, { timeout: 6000 })
+      : setTimeout(show, 4000);
+    function cleanup() {
+      events.forEach((e) => window.removeEventListener(e, show));
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else clearTimeout(idle);
+    }
+    return cleanup;
+  }, [ready, reduced, desktop]);
 
   const fade = (delay) => ({
     initial: { opacity: 0, y: 16 },
@@ -75,16 +96,21 @@ const Hero = ({ ready }) => {
         </motion.div>
 
         <div className="flex flex-1 flex-col justify-center py-6 sm:py-8">
-          <motion.p {...fade(0.2)} className="mb-5 font-mono text-[0.6875rem] uppercase tracking-[0.25em] text-muted">
-            {profile.name} — Portfolio
-          </motion.p>
           <h1 className="text-[clamp(2.9rem,min(8.6vw,13vh),9rem)] font-medium leading-[0.9] tracking-tightest">
-            <span className="sr-only">{profile.name}, creative frontend &amp; MERN stack developer: </span>
-            <SplitWords text="I build web" animate={ready} delay={0.2} />
+            <motion.span
+              {...(introPlaying ? {} : fade(0.2))}
+              className="mb-5 block font-mono text-[0.6875rem] font-normal uppercase leading-normal tracking-[0.25em] text-muted"
+            >
+              {profile.name} — {profile.role}, {profile.city}
+            </motion.span>{" "}
+            {/* With the intro: the headline is drawn fully visible from the first frame, underneath the intro,
+                so it counts for Largest Contentful Paint (the intro's reveal is the animation).
+                Without the intro (return visits): the words slide up as before. */}
+            <SplitWords text="I build web" animate instant={introPlaying} delay={0.2} />{" "}
             <br />
-            <SplitWords text="experiences that" animate={ready} delay={0.32} />
+            <SplitWords text="experiences that" animate instant={introPlaying} delay={0.32} />{" "}
             <br />
-            <SplitWords text="feel alive." animate={ready} delay={0.44} className="serif-accent pr-2 text-accent" />
+            <SplitWords text="feel alive." animate instant={introPlaying} delay={0.44} className="serif-accent pr-2 text-accent" />
           </h1>
         </div>
 
@@ -134,7 +160,7 @@ const Hero = ({ ready }) => {
           </button>
           <span className="flex gap-4">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="-my-2 inline-flex min-h-[2rem] items-center py-2 transition-colors hover:text-fg">
+              <a key={s.label} href={s.href} target="_blank" rel="me noreferrer" className="-my-2 inline-flex min-h-[2rem] items-center py-2 transition-colors hover:text-fg">
                 {s.label} ↗
               </a>
             ))}

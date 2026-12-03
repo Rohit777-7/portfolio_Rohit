@@ -145,12 +145,12 @@ const ProjectRow = forwardRef(({ project, index, highlighted }, ref) => {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary group !py-3">
-            Live site
+            Live site<span className="sr-only"> of {project.title}</span>
             <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
           </a>
           {project.code && (
             <a href={project.code} target="_blank" rel="noreferrer" className="btn-ghost !py-3">
-              Source code
+              Source code<span className="sr-only"> of {project.title}</span>
             </a>
           )}
         </div>
@@ -190,7 +190,7 @@ const Works = () => {
   return (
     <section id="work" className="container-site py-20 sm:py-28">
       <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-        <SectionHeading index="03" eyebrow="Selected work" title="Things I've" accent="shipped." />
+        <SectionHeading index="03" eyebrow="Selected work · React, GSAP & MERN projects" title="Things I've" accent="shipped." />
         <Reveal className="flex gap-1 self-start rounded-full border border-line p-1 lg:self-auto" >
           {filters.map((f) => (
             <button

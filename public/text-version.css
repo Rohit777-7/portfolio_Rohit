@@ -1,0 +1,14 @@
+/* Only loaded when JavaScript is off: shows the plain-text version of the portfolio */
+.text-version {
+  /* !important overrides the inline style that hides this block while the app loads */
+  position: static !important; width: auto !important; height: auto !important;
+  overflow: visible !important; clip: auto !important; white-space: normal !important;
+  max-width: 760px; margin: 0 auto; padding: 48px 20px;
+  font-family: system-ui, sans-serif; color: #f2f2ee; line-height: 1.6;
+}
+.text-version h1 { font-size: 2rem; font-weight: 600; margin: 0 0 0.6em; line-height: 1.15; }
+.text-version h2 { font-size: 1.25rem; font-weight: 600; margin: 1.6em 0 0.5em; line-height: 1.2; }
+.text-version p { margin: 0 0 0.8em; }
+.text-version ul { list-style: disc; padding-left: 1.3em; }
+.text-version li { margin: 0.25em 0; }
+.text-version a { color: #c8ff3d; }

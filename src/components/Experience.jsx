@@ -4,7 +4,7 @@ import { Reveal, SectionHeading } from "./ui/Reveal";
 
 const Experience = () => (
   <section id="experience" className="container-site py-20 sm:py-28">
-    <SectionHeading index="02" eyebrow="Experience" title="Where I'm" accent="building." />
+    <SectionHeading index="02" eyebrow="Experience · Brainwing Innovations & MERN" title="Where I'm" accent="building." />
 
     <div className="mt-16 space-y-6">
       {experiences.map((exp) => (

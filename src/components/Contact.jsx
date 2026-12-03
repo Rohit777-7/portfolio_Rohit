@@ -248,16 +248,17 @@ const Contact = ({ onToast }) => {
       </div>
 
       <div className="container-site relative py-20 sm:py-28">
-        <Reveal className="flex items-center gap-3">
-          <span className="font-mono text-[0.6875rem] text-accent">04</span>
-          <span className="h-px w-10 bg-line" />
-          <span className="eyebrow">Contact</span>
-        </Reveal>
-
-        <h2 className="mt-8 text-[clamp(3rem,11vw,10rem)] font-medium leading-[0.88] tracking-tightest">
-          <SplitWords text="Let's build" />
-          <br />
-          <SplitWords text="something" delay={0.1} /> <SplitWords text="great." className="serif-accent text-accent" delay={0.2} />
+        <h2>
+          <Reveal as="span" className="flex items-center gap-3">
+            <span aria-hidden data-n="04" className="font-mono text-[0.6875rem] text-accent before:content-[attr(data-n)]" />
+            <span aria-hidden className="h-px w-10 bg-line" />
+            <span className="eyebrow">Contact Rohitkumar Yadav</span>
+          </Reveal>{" "}
+          <span className="mt-8 block text-[clamp(3rem,11vw,10rem)] font-medium leading-[0.88] tracking-tightest">
+            <SplitWords text="Let's build" />{" "}
+            <br />
+            <SplitWords text="something" delay={0.1} /> <SplitWords text="great." className="serif-accent text-accent" delay={0.2} />
+          </span>
         </h2>
 
         <Reveal delay={0.15}>
@@ -334,7 +335,7 @@ const Contact = ({ onToast }) => {
             {/* Socials */}
             <div className="flex flex-wrap gap-3">
               {github && (
-                <GlowCard as="a" href={github.href} target="_blank" rel="noreferrer" className="flex-1 px-5 py-4">
+                <GlowCard as="a" href={github.href} target="_blank" rel="me noreferrer" className="flex-1 px-5 py-4">
                   <span className="flex items-center justify-between gap-4">
                     <span className="flex items-center gap-3 text-sm font-medium text-fg">
                       <GithubIcon className="h-5 w-5" />
@@ -345,7 +346,7 @@ const Contact = ({ onToast }) => {
                 </GlowCard>
               )}
               {others.map((s) => (
-                <GlowCard key={s.label} as="a" href={s.href} target="_blank" rel="noreferrer" className="flex-1 px-5 py-4">
+                <GlowCard key={s.label} as="a" href={s.href} target="_blank" rel="me noreferrer" className="flex-1 px-5 py-4">
                   <span className="flex items-center justify-between gap-4">
                     <span className="flex items-center gap-3 text-sm font-medium text-fg">
                       {s.label === "LinkedIn" && <LinkedinIcon className="h-[18px] w-[18px]" />}
